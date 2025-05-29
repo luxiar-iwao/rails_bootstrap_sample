@@ -1,16 +1,52 @@
-<p style="color: green"><%= notice %></p>
+<% if notice.present? %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= notice %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
 
-<% content_for :title, "Clients" %>
+<% content_for :title, "クライアント一覧" %>
 
-<h1>Clients</h1>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>クライアント一覧</h1>
+    <%= link_to new_client_path, class: "btn btn-primary" do %>
+      <i class="bi bi-plus-circle"></i> 新規登録
+    <% end %>
+  </div>
 
-<div id="clients">
-  <% @clients.each do |client| %>
-    <%= render client %>
-    <p>
-      <%= link_to "Show this client", client %>
-    </p>
-  <% end %>
+  <div id="clients">
+    <% if @clients.any? %>
+      <div class="card">
+        <ul class="list-group list-group-flush">
+          <% @clients.each do |client| %>
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-1"><%= client.name %></h5>
+                  <p class="mb-1">
+                    <i class="bi bi-envelope"></i>
+                    <small><%= client.email %></small>
+                  </p>
+                  <p class="mb-0">
+                    <i class="bi bi-telephone"></i>
+                    <small><%= client.phone %></small>
+                  </p>
+                </div>
+                <div>
+                  <%= link_to client, class: "btn btn-outline-primary btn-sm" do %>
+                    <i class="bi bi-eye"></i> 詳細
+                  <% end %>
+                </div>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% else %>
+      <div class="alert alert-info">
+        クライアントはまだ登録されていません。「New client」ボタンをクリックして登録してください。
+      </div>
+    <% end %>
+  </div>
 </div>
-
-<%= link_to "New client", new_client_path %>

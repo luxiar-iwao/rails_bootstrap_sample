@@ -1,12 +1,26 @@
 <% content_for :title, "Editing client" %>
 
-<h1>Editing client</h1>
-
-<%= render "form", client: @client %>
-
-<br>
-
-<div>
-  <%= link_to "Show this client", @client %> |
-  <%= link_to "Back to clients", clients_path %>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 mx-auto">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h2 class="card-title h4 mb-0">Editing client</h2>
+        </div>
+        <div class="card-body">
+          <%= render "form", client: @client %>
+        </div>
+        <div class="card-footer">
+          <div class="d-flex justify-content-between">
+            <%= link_to @client, class: "btn btn-outline-info" do %>
+              <i class="bi bi-eye"></i> Show this client
+            <% end %>
+            <%= link_to clients_path, class: "btn btn-outline-secondary" do %>
+              <i class="bi bi-arrow-left"></i> Back to clients
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,17 +1,17 @@
-<div id="<%= dom_id client %>">
-  <p>
-    <strong>Name:</strong>
-    <%= client.name %>
-  </p>
-
-  <p>
-    <strong>Email:</strong>
-    <%= client.email %>
-  </p>
-
-  <p>
-    <strong>Phone:</strong>
-    <%= client.phone %>
-  </p>
-
+<div id="<%= dom_id client %>" class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><%= client.name %></h5>
+    <div class="card-text">
+      <p class="mb-1">
+        <i class="bi bi-envelope"></i>
+        <strong>Email:</strong>
+        <%= client.email %>
+      </p>
+      <p class="mb-0">
+        <i class="bi bi-telephone"></i>
+        <strong>Phone:</strong>
+        <%= client.phone %>
+      </p>
+    </div>
+  </div>
 </div>
